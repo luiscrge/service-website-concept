@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a synthetic booking ledger and trace the difference between ad platform claims and actual sales after refunds.">
+  <title>Booking reconciliation · Rogge Select</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="report.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap mast"><strong>Rogge Select</strong><span>Portfolio / Analytics</span></div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div><p class="eyebrow">Interactive work sample · Synthetic data</p><h1>Booking reconciliation</h1>
+      <p class="lead">Trace each dollar from the ad platforms to the booking ledger.</p></div>
+      <label>Reporting month<select id="month"><option value="2026-10">October 2026</option><option value="2026-09">September 2026</option></select></label>
+    </div>
+    <noscript>This interactive report requires JavaScript.</noscript>
+    <div id="report" hidden>
+      <section class="metrics" aria-label="Selected month totals" aria-live="polite">
+        <article class="primary"><h2>Sales after refunds</h2><strong id="net"></strong><span id="sales-note"></span></article>
+        <article><h2>Platform claims</h2><strong id="claims"></strong><span>Before deduplication or refunds</span></article>
+        <article><h2>Ad spend</h2><strong id="spend"></strong><span>Across all three ad platforms</span></article>
+      </section>
+      <div class="panels">
+        <section class="panel"><h2>From claims to sales</h2>
+          <p>Each adjustment ties back to a booking below.</p><dl id="bridge"></dl>
+        </section>
+        <section class="panel"><h2>Channel breakdown</h2><p>One booking can appear on more than one platform.</p>
+          <table><thead><tr><th scope="col">Platform</th><th scope="col">Claims</th><th scope="col">Spend</th></tr></thead><tbody id="channels"></tbody></table>
+        </section>
+      </div>
+      <section class="panel ledger"><div class="ledger-head"><div><h2>Booking ledger</h2><p>Inspect individual records or export the rows in view.</p></div>
+        <button type="button" id="download">Download CSV</button></div>
+        <div class="filters" role="group" aria-label="Filter booking ledger">
+          <button type="button" data-filter="all" aria-pressed="true">All bookings</button>
+          <button type="button" data-filter="overlap" aria-pressed="false">Multi-platform</button>
+          <button type="button" data-filter="refund" aria-pressed="false">Refunds</button>
+          <button type="button" data-filter="unclaimed" aria-pressed="false">Unclaimed sales</button>
+        </div>
+        <p class="count" id="count" aria-live="polite"></p>
+        <div class="scroll" tabindex="0" aria-label="Scrollable booking table" role="region">
+          <table><thead><tr><th scope="col">Booking</th><th scope="col">Date</th><th scope="col">Platform claims</th><th scope="col">Collected</th><th scope="col">Refund</th><th scope="col">Net sales</th></tr></thead><tbody id="bookings"></tbody></table>
+        </div>
+      </section>
+      <details><summary>How the sample is calculated</summary><p>Amounts are in USD. Bookings and refunds in this example fall in the same reporting month. Each platform claims the full original amount of each booking it recorded. Duplicate claims are the extra copies of those amounts. Unclaimed sales are collected bookings without a platform claim. Net sales equal collected payments minus refunds. Ad spend is reported separately.</p><p>All booking IDs, claims and spend figures are fictional. This is a standalone demonstration with no live account connections.</p></details>
+    </div>
+  </main>
+</body></html>
